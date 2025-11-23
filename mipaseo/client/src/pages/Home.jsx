@@ -88,8 +88,9 @@ const Home = () => {
   return (
     <div className="w-full">
       {/* Hero Section */}
-      <section className="bg-gradient-hero text-white py-20 lg:py-32 relative overflow-hidden">
-        {/* Efectos de fondo animados */}
+      {/* <section className="bg-gradient-hero text-white py-20 lg:py-32 relative overflow-hidden"> */}
+      {/* Efectos de fondo animados */}
+      <section className="bg-[url('img/bg-1.jpg')] bg-cover bg-center bg-no-repeat text-white py-20 lg:py-32 relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
           <motion.div
             className="absolute top-20 left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl"
@@ -117,8 +118,8 @@ const Home = () => {
               ease: "easeInOut"
             }}
           />
-        </div>
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+        <div className="absolute inset-0 bg-black/40 pointer-events-none"></div>
+        </div>        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
@@ -127,9 +128,9 @@ const Home = () => {
             >
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
                 Conecta con paseadores de mascotas{' '}
-                <motion.span 
+                <motion.span
                   className="text-secondary-400"
-                  animate={{ 
+                  animate={{
                     textShadow: [
                       "0 0 0px rgba(255,255,255,0)",
                       "0 0 20px rgba(255,255,255,0.5)",
@@ -169,14 +170,15 @@ const Home = () => {
                 </motion.div>
               </div>
             </motion.div>
-            <motion.div 
+            <motion.div
               className="flex justify-center lg:justify-end"
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <div className="relative">
-                <motion.div 
+              {/* Huella de mascota con blur */}
+              {/* <div className="relative">
+                <motion.div
                   className="absolute inset-0 bg-white/20 rounded-3xl blur-3xl"
                   animate={{
                     scale: [1, 1.1, 1],
@@ -188,9 +190,9 @@ const Home = () => {
                     ease: "easeInOut"
                   }}
                 />
-                <motion.div 
+                <motion.div
                   className="relative bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20"
-                  whileHover={{ 
+                  whileHover={{
                     scale: 1.05,
                     rotate: [0, -5, 5, 0]
                   }}
@@ -198,7 +200,7 @@ const Home = () => {
                 >
                   <PawPrint className="h-64 w-64 text-white/80" />
                 </motion.div>
-              </div>
+              </div> */}
             </motion.div>
           </div>
         </div>
@@ -207,7 +209,7 @@ const Home = () => {
       {/* Features Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <motion.div 
+          <motion.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: -20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -221,7 +223,7 @@ const Home = () => {
               Ofrecemos la mejor experiencia para ti y tu mascota
             </p>
           </motion.div>
-          <motion.div 
+          <motion.div
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
             variants={containerVariants}
             initial="hidden"
@@ -232,14 +234,14 @@ const Home = () => {
               <motion.div
                 key={index}
                 variants={itemVariants}
-                whileHover={{ 
+                whileHover={{
                   y: -10,
                   scale: 1.02,
                   transition: { duration: 0.2 }
                 }}
                 className="bg-gray-50 rounded-xl p-6 hover:shadow-xl transition-all border border-gray-200 cursor-pointer group"
               >
-                <motion.div 
+                <motion.div
                   className="text-primary-600 mb-4"
                   whileHover={{ rotate: [0, -10, 10, 0] }}
                   transition={{ duration: 0.5 }}
@@ -261,7 +263,7 @@ const Home = () => {
       {/* About Us Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <motion.div 
+          <motion.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: -20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -275,17 +277,17 @@ const Home = () => {
               Conoce más sobre nuestra misión y valores
             </p>
           </motion.div>
-          
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
             {/* Misión */}
-            <motion.div 
+            <motion.div
               className="bg-white rounded-xl p-8 shadow-lg border border-gray-200"
               data-aos="fade-right"
               whileHover={{ scale: 1.02, y: -5 }}
               transition={{ duration: 0.3 }}
             >
               <div className="flex items-center mb-6">
-                <motion.div 
+                <motion.div
                   className="bg-primary-100 rounded-lg p-3 mr-4"
                   whileHover={{ rotate: 360 }}
                   transition={{ duration: 0.6 }}
@@ -295,23 +297,23 @@ const Home = () => {
                 <h3 className="text-2xl font-bold text-gray-900">Nuestra Misión</h3>
               </div>
               <p className="text-gray-600 text-lg leading-relaxed">
-                Conectar a dueños de mascotas con paseadores confiables y comprometidos, 
-                facilitando el cuidado y bienestar de nuestros compañeros peludos. 
-                Creemos que cada mascota merece paseos seguros, divertidos y adaptados 
-                a sus necesidades, mientras sus dueños tienen la tranquilidad de saber 
+                Conectar a dueños de mascotas con paseadores confiables y comprometidos,
+                facilitando el cuidado y bienestar de nuestros compañeros peludos.
+                Creemos que cada mascota merece paseos seguros, divertidos y adaptados
+                a sus necesidades, mientras sus dueños tienen la tranquilidad de saber
                 que están en buenas manos.
               </p>
             </motion.div>
 
             {/* Visión */}
-            <motion.div 
+            <motion.div
               className="bg-white rounded-xl p-8 shadow-lg border border-gray-200"
               data-aos="fade-left"
               whileHover={{ scale: 1.02, y: -5 }}
               transition={{ duration: 0.3 }}
             >
               <div className="flex items-center mb-6">
-                <motion.div 
+                <motion.div
                   className="bg-secondary-100 rounded-lg p-3 mr-4"
                   whileHover={{ rotate: 360 }}
                   transition={{ duration: 0.6 }}
@@ -321,17 +323,17 @@ const Home = () => {
                 <h3 className="text-2xl font-bold text-gray-900">Nuestra Visión</h3>
               </div>
               <p className="text-gray-600 text-lg leading-relaxed">
-                Ser la plataforma líder en Argentina para el cuidado de mascotas, 
-                construyendo una comunidad sólida donde dueños y paseadores trabajen 
-                juntos para garantizar el bienestar y la felicidad de cada mascota. 
-                Aspiramos a crear un ecosistema de confianza mutua donde todos 
+                Ser la plataforma líder en Argentina para el cuidado de mascotas,
+                construyendo una comunidad sólida donde dueños y paseadores trabajen
+                juntos para garantizar el bienestar y la felicidad de cada mascota.
+                Aspiramos a crear un ecosistema de confianza mutua donde todos
                 puedan prosperar.
               </p>
             </motion.div>
           </div>
 
           {/* Valores */}
-          <motion.div 
+          <motion.div
             className="mt-16"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -352,14 +354,14 @@ const Home = () => {
                   className="text-center bg-white rounded-xl p-6 shadow-md border border-gray-200 cursor-pointer"
                   data-aos="fade-up"
                   data-aos-delay={index * 100}
-                  whileHover={{ 
+                  whileHover={{
                     y: -10,
                     scale: 1.05,
                     boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)"
                   }}
                   transition={{ duration: 0.3 }}
                 >
-                  <motion.div 
+                  <motion.div
                     className={`${valor.bg} rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4`}
                     whileHover={{ rotate: [0, -10, 10, 0] }}
                     transition={{ duration: 0.5 }}
@@ -380,7 +382,7 @@ const Home = () => {
       {/* How it Works Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <motion.div 
+          <motion.div
             className="text-center mb-16"
             initial={{ opacity: 0, y: -20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -396,17 +398,17 @@ const Home = () => {
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {steps.map((step, index) => (
-              <motion.div 
-                key={index} 
+              <motion.div
+                key={index}
                 className="text-center"
                 data-aos="zoom-in"
                 data-aos-delay={index * 100}
                 whileHover={{ scale: 1.1, y: -10 }}
                 transition={{ duration: 0.3 }}
               >
-                <motion.div 
+                <motion.div
                   className="inline-flex items-center justify-center w-16 h-16 bg-primary-600 text-white rounded-full text-2xl font-bold mb-4"
-                  whileHover={{ 
+                  whileHover={{
                     rotate: 360,
                     scale: 1.2
                   }}
@@ -465,7 +467,7 @@ const Home = () => {
                   to="/register"
                   className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold bg-white text-primary-600 rounded-lg hover:bg-gray-100 transition-colors shadow-lg"
                 >
-                  Crear cuenta gratis
+                  Crear cuenta
                 </Link>
               </motion.div>
               <motion.div
@@ -501,7 +503,7 @@ const Home = () => {
                 transition={{ duration: 0.3 }}
                 className="bg-white rounded-xl p-8 shadow-md border border-gray-200"
               >
-                <motion.div 
+                <motion.div
                   className="text-4xl md:text-5xl font-bold text-primary-600 mb-2"
                   whileHover={{ scale: 1.2, rotate: [0, -10, 10, 0] }}
                   transition={{ duration: 0.5 }}
